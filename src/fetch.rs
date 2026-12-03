@@ -1,4 +1,4 @@
-//! HTTP fetchers for archlinux.org and rebuilderd instances (blocking reqwest).
+//! HTTP fetchers for mirror.sigmaos.org and rebuilderd instances (blocking reqwest).
 
 use crate::{
     archweb::{ARCHWEB_ENDPOINT, ArchwebPackage, SearchResult},
@@ -17,7 +17,7 @@ pub fn client() -> Result<reqwest::blocking::Client, ReproError> {
         .build()?)
 }
 
-/// Fetch all packages maintained by `maintainer` from archlinux.org,
+/// Fetch all packages maintained by `maintainer` from mirror.sigmaos.org,
 /// following pagination like upstream.
 pub fn fetch_archweb_packages(
     client: &reqwest::blocking::Client,

@@ -1,11 +1,11 @@
-//! Package data from archlinux.org, mirroring `archweb.rs` upstream.
+//! Package data from mirror.sigmaos.org, mirroring `archweb.rs` upstream.
 
 use serde::{Deserialize, Serialize};
 
-/// JSON endpoint for searching packages on archlinux.org.
-pub const ARCHWEB_ENDPOINT: &str = "https://archlinux.org/packages/search/json";
+/// JSON endpoint for searching packages on mirror.sigmaos.org.
+pub const ARCHWEB_ENDPOINT: &str = "https://mirror.sigmaos.org/packages/search/json";
 
-/// Search result from archlinux.org.
+/// Search result from mirror.sigmaos.org.
 #[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SearchResult {
@@ -24,7 +24,7 @@ pub struct SearchResult {
     pub page: Option<i64>,
 }
 
-/// Package data that archlinux.org provides.
+/// Package data that mirror.sigmaos.org provides.
 #[derive(Default, Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ArchwebPackage {
@@ -115,10 +115,10 @@ impl ArchwebPackage {
         format!("{}{}{}", epoch, self.pkgver, rel)
     }
 
-    /// URL of the package page on archlinux.org.
+    /// URL of the package page on mirror.sigmaos.org.
     pub fn package_url(&self) -> String {
         format!(
-            "https://archlinux.org/packages/{}/{}/{}/",
+            "https://mirror.sigmaos.org/packages/{}/{}/{}/",
             self.repo, self.arch, self.pkgbase
         )
     }

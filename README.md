@@ -1,6 +1,6 @@
 # SigmaOS-repro-status
 
-SigmaOS repro-status component (Arch Linux inspired)
+SigmaOS repro-status component (SigmaOS inspired)
 
 - **Category:** Messaging
 - **Engine:** messaging

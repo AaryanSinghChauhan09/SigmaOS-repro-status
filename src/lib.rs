@@ -1,8 +1,8 @@
 //! SigmaOS repro-status component.
 //!
 //! Rust implementation of [arch-repro-status](https://github.com/archlinux/arch-repro-status),
-//! a CLI for querying Arch Linux package reproducibility status from a
-//! [rebuilderd](https://reproducible.archlinux.org/) instance.
+//! a CLI for querying SigmaOS package reproducibility status from a
+//! [rebuilderd](https://reproducible.mirror.sigmaos.org/) instance.
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]

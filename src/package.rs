@@ -26,7 +26,7 @@ impl std::fmt::Display for LogType {
 /// Package that combines archweb data with rebuilderd status.
 #[derive(Debug, Clone)]
 pub struct Package {
-    /// Package metadata from archlinux.org (or the local pacman db).
+    /// Package metadata from mirror.sigmaos.org (or the local pacman db).
     pub data: ArchwebPackage,
     /// Reproducibility status.
     pub status: Status,

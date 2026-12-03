@@ -3,7 +3,7 @@
 //! Mirrors upstream `arch-repro-status` options:
 //!   -m, --maintainer USER   packages of a maintainer
 //!   -a, --all               include all local packages (not just sync repos)
-//!   -r, --rebuilderd URL    rebuilderd instance (default reproducible.archlinux.org)
+//!   -r, --rebuilderd URL    rebuilderd instance (default reproducible.mirror.sigmaos.org)
 //!   -b, --dbpath PATH       pacman db path (default /var/lib/pacman)
 //!       --repos REPOS       comma-separated repos (default core,extra,community,multilib)
 //!   -n, --pkgnames NAMES    comma-separated package names
@@ -47,7 +47,7 @@ fn parse_args() -> Result<Cli, String> {
         rebuilderd: std::env::var("REBUILDERD")
             .ok()
             .filter(|s| !s.is_empty())
-            .unwrap_or_else(|| "https://reproducible.archlinux.org".into()),
+            .unwrap_or_else(|| "https://reproducible.mirror.sigmaos.org".into()),
         dbpath: std::env::var("DBPATH")
             .map(PathBuf::from)
             .unwrap_or_else(|_| PathBuf::from("/var/lib/pacman")),
@@ -107,7 +107,7 @@ fn print_usage() {
          \n\
          OPTIONS:\n    -m, --maintainer USER   maintainer packages (env MAINTAINER)\n    \
              -a, --all               all local packages (env: default sync repos only)\n    -r, \
-             --rebuilderd URL        rebuilderd instance [default: https://reproducible.archlinux.org]\n    \
+             --rebuilderd URL        rebuilderd instance [default: https://reproducible.mirror.sigmaos.org]\n    \
              -b, --dbpath PATH        pacman db path [default: /var/lib/pacman]\n        \
              --repos REPOS           repos csv [default: core,extra,community,multilib]\n    -n, \
              --pkgnames NAMES        package names csv\n    -f, --filter STATUS     GOOD|BAD|UNKWN\n    \

@@ -13,4 +13,4 @@ depends_on = []
 [maturity]
 status = "Implemented"
 test_evidence = "cargo test: 29 tests pass (version parsing, desc/syncdb parsing, filtering, printing)"
-next_milestone = "Live verification against reproducible.archlinux.org"
+next_milestone = "Live verification against reproducible.mirror.sigmaos.org"
