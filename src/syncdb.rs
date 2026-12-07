@@ -100,7 +100,10 @@ fn extract_base(desc: &str) -> Option<String> {
     while let Some(line) = lines.next() {
         let line = line.trim();
         if line == "%BASE%" {
-            return lines.next().map(|v| v.trim().to_string()).filter(|v| !v.is_empty());
+            return lines
+                .next()
+                .map(|v| v.trim().to_string())
+                .filter(|v| !v.is_empty());
         }
         if line == "%NAME%" {
             // NAME may precede BASE; keep scanning for BASE but remember NAME.
@@ -110,7 +113,10 @@ fn extract_base(desc: &str) -> Option<String> {
     let mut lines = desc.lines();
     while let Some(line) = lines.next() {
         if line.trim() == "%NAME%" {
-            return lines.next().map(|v| v.trim().to_string()).filter(|v| !v.is_empty());
+            return lines
+                .next()
+                .map(|v| v.trim().to_string())
+                .filter(|v| !v.is_empty());
         }
     }
     None

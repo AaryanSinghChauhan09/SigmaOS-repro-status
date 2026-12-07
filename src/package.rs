@@ -2,11 +2,7 @@
 
 use std::path::PathBuf;
 
-use crate::{
-    archweb::ArchwebPackage,
-    error::ReproError,
-    rebuilderd::Status,
-};
+use crate::{archweb::ArchwebPackage, error::ReproError, rebuilderd::Status};
 
 /// Type of logs that rebuilderd provides.
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -66,9 +62,7 @@ impl Package {
     ) -> Result<PathBuf, ReproError> {
         let dir = cache_dir
             .or_else(dirs_cache_dir)
-            .ok_or_else(|| {
-                ReproError::PacmanDb("cannot determine cache directory".to_string())
-            })?;
+            .ok_or_else(|| ReproError::PacmanDb("cannot determine cache directory".to_string()))?;
         std::fs::create_dir_all(&dir)?;
         Ok(dir.join(format!("{}_{}.log", self.build_id, log_type)))
     }

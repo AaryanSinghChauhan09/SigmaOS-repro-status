@@ -1,7 +1,7 @@
 //! HTTP fetchers for mirror.sigmaos.org and rebuilderd instances (blocking reqwest).
 
 use crate::{
-    archweb::{ARCHWEB_ENDPOINT, ArchwebPackage, SearchResult},
+    archweb::{ArchwebPackage, SearchResult, ARCHWEB_ENDPOINT},
     error::ReproError,
     package::LogType,
     rebuilderd::RebuilderdPackage,
@@ -28,10 +28,7 @@ pub fn fetch_archweb_packages(
     let mut results = response.results;
     if let (Some(page), Some(num_pages)) = (response.page, response.num_pages) {
         for p in (page + 1)..=num_pages {
-            let next: SearchResult = client
-                .get(format!("{url}&page={p}"))
-                .send()?
-                .json()?;
+            let next: SearchResult = client.get(format!("{url}&page={p}")).send()?.json()?;
             results.extend(next.results);
         }
     }

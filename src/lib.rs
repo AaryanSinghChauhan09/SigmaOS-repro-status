@@ -16,8 +16,10 @@ pub mod package;
 pub mod rebuilderd;
 pub mod syncdb;
 
-pub use archweb::{ARCHWEB_ENDPOINT, ArchwebPackage, SearchResult};
+pub use archweb::{ArchwebPackage, SearchResult, ARCHWEB_ENDPOINT};
 pub use error::ReproError;
-pub use ops::{Summary, filter_packages, maintainer_packages, print_results, summarize, user_packages};
+pub use ops::{
+    filter_packages, maintainer_packages, print_results, summarize, user_packages, Summary,
+};
 pub use package::{LogType, Package};
 pub use rebuilderd::{RebuilderdPackage, Status};

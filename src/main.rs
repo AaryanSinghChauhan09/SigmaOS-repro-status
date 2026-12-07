@@ -18,8 +18,7 @@ use std::process::ExitCode;
 use std::str::FromStr;
 
 use sigmaos_repro_status::{
-    LogType, Package, Status, filter_packages, maintainer_packages, print_results,
-    user_packages,
+    filter_packages, maintainer_packages, print_results, user_packages, LogType, Package, Status,
 };
 
 struct Cli {
@@ -78,17 +77,13 @@ fn parse_args() -> Result<Cli, String> {
             "-m" | "--maintainer" => cli.maintainer = Some(take("--maintainer")?),
             "-r" | "--rebuilderd" => cli.rebuilderd = take("--rebuilderd")?,
             "-b" | "--dbpath" => cli.dbpath = PathBuf::from(take("--dbpath")?),
-            "--repos" => {
-                cli.repos = take("--repos")?.split(',').map(str::to_string).collect()
-            }
+            "--repos" => cli.repos = take("--repos")?.split(',').map(str::to_string).collect(),
             "-n" | "--pkgnames" => {
                 cli.pkgnames = take("--pkgnames")?.split(',').map(str::to_string).collect()
             }
             "-f" | "--filter" => {
                 let v = take("--filter")?;
-                cli.filter = Some(
-                    Status::from_str(&v).map_err(|_| format!("invalid filter {v}"))?,
-                );
+                cli.filter = Some(Status::from_str(&v).map_err(|_| format!("invalid filter {v}"))?);
             }
             "-p" | "--pager" => cli.pager = take("--pager")?,
             "-c" | "--cache-dir" => cli.cache_dir = Some(PathBuf::from(take("--cache-dir")?)),
@@ -132,11 +127,9 @@ fn run(cli: &Cli) -> Result<(), String> {
         return Ok(());
     }
 
-    let color = !cli.quiet
-        && std::env::var("TERM").map(|t| t != "dumb").unwrap_or(false);
+    let color = !cli.quiet && std::env::var("TERM").map(|t| t != "dumb").unwrap_or(false);
     let is_local = cli.maintainer.is_none();
-    print_results(&packages, is_local, color, &mut std::io::stdout())
-        .map_err(|e| e.to_string())
+    print_results(&packages, is_local, color, &mut std::io::stdout()).map_err(|e| e.to_string())
 }
 
 /// Interactive-ish inspection: pick a package by index, fetch and print its
@@ -152,8 +145,13 @@ fn inspect(packages: &[Package], cli: &Cli) -> Result<(), String> {
     use std::io::Write;
     let _ = std::io::stderr().flush();
     let mut line = String::new();
-    std::io::stdin().read_line(&mut line).map_err(|e| e.to_string())?;
-    let idx: usize = line.trim().parse().map_err(|_| "invalid index".to_string())?;
+    std::io::stdin()
+        .read_line(&mut line)
+        .map_err(|e| e.to_string())?;
+    let idx: usize = line
+        .trim()
+        .parse()
+        .map_err(|_| "invalid index".to_string())?;
     let pkg = packages.get(idx).ok_or("index out of range")?;
 
     let log_type = if pkg.has_diffoscope {

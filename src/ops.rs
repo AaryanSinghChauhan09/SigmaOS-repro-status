@@ -49,30 +49,25 @@ pub fn user_packages(
 }
 
 /// Match archweb/local packages against rebuilderd results by pkgname.
-fn join_packages(
-    archweb: Vec<ArchwebPackage>,
-    rebuilderd: &[RebuilderdPackage],
-) -> Vec<Package> {
+fn join_packages(archweb: Vec<ArchwebPackage>, rebuilderd: &[RebuilderdPackage]) -> Vec<Package> {
     archweb
         .into_iter()
-        .map(|pkg| match rebuilderd.iter().find(|p| p.name == pkg.pkgname) {
-            Some(p) => Package {
-                data: pkg,
-                status: p.status,
-                build_id: p.build_id.unwrap_or(0),
-                has_diffoscope: p.has_diffoscope,
+        .map(
+            |pkg| match rebuilderd.iter().find(|p| p.name == pkg.pkgname) {
+                Some(p) => Package {
+                    data: pkg,
+                    status: p.status,
+                    build_id: p.build_id.unwrap_or(0),
+                    has_diffoscope: p.has_diffoscope,
+                },
+                None => Package::unknown(pkg),
             },
-            None => Package::unknown(pkg),
-        })
+        )
         .collect()
 }
 
 /// Filter packages by status and/or pkgname list.
-pub fn filter_packages(
-    packages: &mut Vec<Package>,
-    filter: Option<Status>,
-    pkgnames: &[String],
-) {
+pub fn filter_packages(packages: &mut Vec<Package>, filter: Option<Status>, pkgnames: &[String]) {
     packages.retain(|p| {
         if let Some(f) = filter {
             if p.status != f {
@@ -138,9 +133,27 @@ pub fn print_results<W: Write>(
             negatives += 1;
         }
         let marker = match pkg.status {
-            Status::Good => if color { "\x1b[32m+\x1b[0m" } else { "+" },
-            Status::Bad => if color { "\x1b[31m-\x1b[0m" } else { "-" },
-            Status::Unknown => if color { "\x1b[33m?\x1b[0m" } else { "?" },
+            Status::Good => {
+                if color {
+                    "\x1b[32m+\x1b[0m"
+                } else {
+                    "+"
+                }
+            }
+            Status::Bad => {
+                if color {
+                    "\x1b[31m-\x1b[0m"
+                } else {
+                    "-"
+                }
+            }
+            Status::Unknown => {
+                if color {
+                    "\x1b[33m?\x1b[0m"
+                } else {
+                    "?"
+                }
+            }
         };
         writeln!(output, "[{marker}] {pkg}")?;
     }
@@ -155,18 +168,27 @@ pub fn print_results<W: Write>(
             output,
             "1/{} package is not reproducible.{}",
             packages.len(),
-            if packages.len() > 1 { " Almost there." } else { "" }
+            if packages.len() > 1 {
+                " Almost there."
+            } else {
+                ""
+            }
         )?,
         _ => writeln!(
             output,
             "{}/{} packages are not reproducible.",
-            negatives, packages.len()
+            negatives,
+            packages.len()
         )?,
     }
     writeln!(
         output,
         "Your {} {:.2}% reproducible.",
-        if is_local { "system is" } else { "packages are" },
+        if is_local {
+            "system is"
+        } else {
+            "packages are"
+        },
         s.reproducible_pct()
     )?;
     Ok(())
