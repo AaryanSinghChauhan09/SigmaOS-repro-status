@@ -148,7 +148,6 @@ fn decompress(data: &[u8]) -> Option<Vec<u8>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::io::Write;
 
     fn build_test_db(dir: &Path, entries: &[(&str, &str)]) {
         let mut tar_data = Vec::new();
