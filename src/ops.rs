@@ -13,7 +13,7 @@ use crate::{
 };
 
 /// User agent is defined in `fetch`.
-
+///
 /// Join archweb packages with rebuilderd statuses for a maintainer.
 pub fn maintainer_packages(
     maintainer: &str,
