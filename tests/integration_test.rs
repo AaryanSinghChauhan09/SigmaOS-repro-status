@@ -3,11 +3,12 @@
 use std::io::Write;
 
 use sigmaos_repro_status::{
-    ArchwebPackage, LogType, Package, RebuilderdPackage, Status, filter_packages,
+    filter_packages,
     localdb::{read_local_packages, split_version},
     ops::{print_results, summarize},
     package::Package as Pkg,
     syncdb::SyncDbIndex,
+    ArchwebPackage, LogType, Package, RebuilderdPackage, Status,
 };
 
 fn arch_pkg(name: &str, version: &str, rel: &str) -> ArchwebPackage {
@@ -53,7 +54,9 @@ fn test_read_local_packages_rejects_non_pacman_dir() {
 fn test_print_results_empty() {
     let mut out = Vec::new();
     print_results(&[], true, false, &mut out).unwrap();
-    assert!(String::from_utf8(out).unwrap().contains("No packages found"));
+    assert!(String::from_utf8(out)
+        .unwrap()
+        .contains("No packages found"));
 }
 
 #[test]
@@ -123,7 +126,8 @@ fn test_syncdb_index_from_files() {
         h.set_size(content.len() as u64);
         h.set_mode(0o644);
         h.set_cksum();
-        b.append_data(&mut h, "vim/desc", content.as_bytes()).unwrap();
+        b.append_data(&mut h, "vim/desc", content.as_bytes())
+            .unwrap();
         b.finish().unwrap();
     }
     std::fs::write(&db_path, &tar_data).unwrap();
@@ -134,7 +138,8 @@ fn test_syncdb_index_from_files() {
 
 #[test]
 fn test_rebuilderd_package_deserialize() {
-    let json = br#"{"name":"foo","version":"1.0-1","status":"GOOD","buildId":42,"hasDiffoscope":true}"#;
+    let json =
+        br#"{"name":"foo","version":"1.0-1","status":"GOOD","buildId":42,"hasDiffoscope":true}"#;
     let pkg: RebuilderdPackage = serde_json::from_slice(json).unwrap();
     assert_eq!(pkg.name, "foo");
     assert_eq!(pkg.status, Status::Good);
