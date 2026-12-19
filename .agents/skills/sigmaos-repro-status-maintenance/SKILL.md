@@ -1,6 +1,6 @@
 ---
 name: sigmaos-repro-status-maintenance
-description: Maintain SigmaOS-repro-status (system): SigmaOS repro-status component — Arch package reproducibility status via rebuilderd, archweb + pacman localdb/syncdb (archlinux/arch-repro-status inspired)
+description: "Maintain SigmaOS-repro-status (system): SigmaOS repro-status component — Arch package reproducibility status via rebuilderd, archweb + pacman localdb/syncdb (archlinux/arch-repro-status inspired)"
 ---
 
 # SigmaOS-repro-status Maintenance & Parity Skill
