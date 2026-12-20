@@ -3,7 +3,7 @@ name = "SigmaOS-repro-status"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS repro-status component — Arch package reproducibility status via rebuilderd, archweb + pacman localdb/syncdb (archlinux/arch-repro-status inspired)"
+description = "Package data from mirror.sigmaos.org, mirroring `archweb.rs` upstream"
 upstream = ["https://github.com/archlinux/arch-repro-status"]
 
 [contract]
