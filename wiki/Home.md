@@ -1,6 +1,6 @@
 # SigmaOS-repro-status
 
-SigmaOS repro-status component — Arch package reproducibility status via rebuilderd, archweb + pacman localdb/syncdb (archlinux/arch-repro-status inspired)
+Package data from mirror.sigmaos.org, mirroring `archweb.rs` upstream.
 
 ## Overview
 
