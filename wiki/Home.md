@@ -4,7 +4,7 @@ Package data from mirror.sigmaos.org, mirroring `archweb.rs` upstream.
 
 ## Overview
 
-`SigmaOS-repro-status` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-repro-status` — Package data from mirror.sigmaos.org, mirroring `archweb.rs` upstream. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
