@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS repro-status component — Arch package reproducibility status via rebuilderd, archweb + pacman localdb/syncdb (archlinux/arch-repro-status inspired)
+- **Description:** Package data from mirror.sigmaos.org, mirroring `archweb.rs` upstream
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-repro-status` · Version `0.1.0` · Kind `messaging` · Category `Messaging`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
