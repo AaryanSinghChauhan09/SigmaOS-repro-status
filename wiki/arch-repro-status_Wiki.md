@@ -4,7 +4,7 @@ SigmaOS repro-status component — Arch package reproducibility status via rebui
 
 ## Component contract
 
-- **Provides:** repro-status-cli, rebuilderd-client, pacman-syncdb
+- **Provides:** `repro-status-cli`, `rebuilderd-client`, `pacman-syncdb`
 - **Maturity:** Implemented
 - **Language:** rust
 
